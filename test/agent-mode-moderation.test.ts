@@ -5,7 +5,13 @@ import { join } from "path";
 
 const writer = { login: "writer", type: "User" };
 const outsider = { login: "outsider", type: "User" };
-const repository = { id: 1, name: "r", owner: { login: "o" } };
+// A public repository skips the StepSecurity subscription check, which would otherwise call the API.
+const repository = {
+  id: 1,
+  name: "r",
+  owner: { login: "o" },
+  private: false,
+};
 const issue = { number: 7, user: outsider };
 
 // The directory is not a git repository, so a run that starts fails later on.

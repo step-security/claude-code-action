@@ -99,7 +99,10 @@ async function cancelStep(
     for (const file of ["outputs/output", "env", "path"]) {
       writeFileSync(path(file), "");
     }
-    writeFileSync(path("event.json"), JSON.stringify({ inputs: {} }));
+    writeFileSync(
+      path("event.json"),
+      JSON.stringify({ inputs: {}, repository: { private: false } }),
+    );
     writeFileSync(path("prompt.txt"), "x");
     writeFileSync(path("claude"), SESSION, { mode: 0o755 });
     writeFileSync(
@@ -271,7 +274,8 @@ describe("onCancel", () => {
     );
     return (async () => {
       let output = "";
-      for await (const chunk of child.stdout) {
+      // Bun streams are async iterable, which the types don't say.
+      for await (const chunk of child.stdout as unknown as AsyncIterable<Uint8Array>) {
         output += new TextDecoder().decode(chunk);
         if (output === "ready\n") signals.forEach((name) => child.kill(name));
       }
