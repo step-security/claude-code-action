@@ -37,3 +37,15 @@ reason = "test dependencies"
 [[IgnoredVulns]]
 id = "GHSA-w7fw-mjwx-w883"
 reason = "test dependencies"
+
+[[IgnoredVulns]]
+id = "GHSA-ghv9-86vm-4v8m"
+reason = "cross-spawn is a transitive dependency of @modelcontextprotocol/sdk in a test fixture; the vulnerability only affects Windows cmd.exe and batch file argument handling and is not shipped or run on Windows"
+
+[[IgnoredVulns]]
+id = "GHSA-m6qr-m48x-3xhh"
+reason = "cross-spawn is a transitive dependency of @modelcontextprotocol/sdk in a test fixture; the vulnerability only affects Windows cmd.exe and batch file argument handling and is not shipped or run on Windows"
+
+[[IgnoredVulns]]
+id = "GHSA-w3gc-668g-rf8f"
+reason = "cross-spawn is a transitive dependency of @modelcontextprotocol/sdk in a test fixture; the vulnerability only affects Windows cmd.exe and batch file argument handling and is not shipped or run on Windows"
