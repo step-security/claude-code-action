@@ -742,8 +742,6 @@ describe("formatReviewComments", () => {
     );
   });
 
-<<<<<<< 70e1e08b72131ad3b9f9d1789ca2cc4281873a82
-=======
   test("renders deleted (null-author) reviews as 'ghost'", () => {
     const reviewData = {
       nodes: [
@@ -768,7 +766,6 @@ describe("formatReviewComments", () => {
     );
   });
 
->>>>>>> 7fc8e75d8a3b13b8335df2d7f08e434d47de26ac
   test("formats multiple reviews correctly", () => {
     const reviewData = {
       nodes: [
