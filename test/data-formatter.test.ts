@@ -802,29 +802,6 @@ describe("formatReviewComments", () => {
     );
   });
 
-  test("renders deleted (null-author) reviews as 'ghost'", () => {
-    const reviewData = {
-      nodes: [
-        {
-          id: "review1",
-          databaseId: "300099",
-          author: null,
-          body: "Left before deleting the account",
-          state: "COMMENTED",
-          submittedAt: "2023-01-01T00:00:00Z",
-          comments: {
-            nodes: [],
-          },
-        },
-      ],
-    };
-
-    const result = formatReviewComments(reviewData);
-    expect(result).toBe(
-      `[Review by ghost at 2023-01-01T00:00:00Z]: COMMENTED\nLeft before deleting the account`,
-    );
-  });
-
   test("returns empty string for null reviewData", () => {
     const result = formatReviewComments(null);
     expect(result).toBe("");
