@@ -44,6 +44,7 @@ import {
 import {
   clearSessionState,
   disableGitPrograms,
+  mixHomeDenyRules,
   pinRestoredPaths,
   prepareGitForSession,
   snapshotSessionFiles,
@@ -114,7 +115,7 @@ async function installClaudeCode(): Promise<string> {
     return customExecutable;
   }
 
-  const claudeCodeVersion = "2.1.333";
+  const claudeCodeVersion = "2.1.345";
   console.log(`Installing Claude Code v${claudeCodeVersion}...`);
 
   for (let attempt = 1; attempt <= 3; attempt++) {
@@ -513,13 +514,16 @@ async function run() {
 
     // Passed separately because text added to claudeArgs can be lost: a comment at
     // the end of the user's claude_args would swallow it.
-    const disallowedTools = isUntrustedCheckout
-      ? [
-          ...untrustedPrDisallowedTools,
-          ...toolConfigDenyRules(restoredToolConfig),
-          ...configPathDenyRules,
-        ]
-      : [];
+    const disallowedTools = [
+      ...mixHomeDenyRules(),
+      ...(isUntrustedCheckout
+        ? [
+            ...untrustedPrDisallowedTools,
+            ...toolConfigDenyRules(restoredToolConfig),
+            ...configPathDenyRules,
+          ]
+        : []),
+    ];
 
     // A hook runs in the session's current directory, and only the repository root's tool
     // config comes from the base branch. This keeps Bash from moving the session.

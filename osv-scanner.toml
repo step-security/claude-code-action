@@ -1,7 +1,3 @@
 [[IgnoredVulns]]
-id = "GHSA-frvp-7c67-39w9"
-reason = "@hono/node-server is a transitive dependency of @modelcontextprotocol/sdk used only for SSE/HTTP transport, not serve-static middleware; the vulnerability requires serve-static with prefix-mounted middleware guards which is not used anywhere; additionally Windows-only, this action runs on Linux GitHub Actions runners"
-
-[[IgnoredVulns]]
-id = "GHSA-mrhx-c7xc-m3w5"
-reason = "zod 3.x is pinned by this repo; the memory exhaustion needs a very large array of invalid elements validated against an unbounded array schema. The only array schemas are z.array(z.string()) for the commit_files/delete_files tools of a local stdio MCP server, whose input comes from Claude on an ephemeral GitHub Actions runner, not from untrusted network clients; the worst case is the MCP server process crashing. Upgrading to zod 4 is a major bump tracked separately"
+id = "GHSA-pqg4-j6r4-53mv"
+reason = "The vulnerability requires quote() to be called: it injects shell commands via a line terminator in a token that follows a { comment } token in the same quote() call. This codebase only imports parse() from shell-quote and never calls quote(), so the exploit path does not exist. shell-quote is pinned to 1.9.0 because 1.10.0+ broke parse() in ways that silently drop --disallowedTools; the fix in 1.11.0 is for quote() only and does not restore parse() behaviour."

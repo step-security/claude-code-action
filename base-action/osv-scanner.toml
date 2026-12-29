@@ -1,3 +1,3 @@
 [[IgnoredVulns]]
-id = "GHSA-frvp-7c67-39w9"
-reason = "@hono/node-server is a transitive dependency of @modelcontextprotocol/sdk used only for SSE/HTTP transport, not serve-static middleware; the vulnerability requires serve-static with prefix-mounted middleware guards which is not used anywhere; additionally Windows-only, this action runs on Linux GitHub Actions runners"
+id = "GHSA-pqg4-j6r4-53mv"
+reason = "The vulnerability requires quote() to be called: it injects shell commands via a line terminator in a token that follows a { comment } token in the same quote() call. This codebase only imports parse() from shell-quote and never calls quote(), so the exploit path does not exist. shell-quote is pinned to 1.9.0 because 1.10.0+ broke parse() in ways that silently drop --disallowedTools; the fix in 1.11.0 is for quote() only and does not restore parse() behaviour."
